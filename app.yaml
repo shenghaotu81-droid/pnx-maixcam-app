@@ -1,9 +1,10 @@
 id: app_test
 name: MARK Follow Test
 name[zh]: MARK 跟随测试
-version: '0.1.5'
+version: '0.1.6'
 author: PNX Intramural Robot
 desc: Test MARK tracking, chassis commands and preview.
 files:
   app.yaml: app.yaml
   config: config
+  cmake/opencv/licenses: licenses/opencv

@@ -15,13 +15,9 @@ foreach(module IN ITEMS config detection pose tracking pipeline)
 endforeach()
 list(APPEND ADD_INCLUDE
     "${vision_dir}/pipeline/include"
-    "${deps_dir}/opencv/include"
     "${deps_dir}/apriltag/include"
 )
 list(APPEND ADD_STATIC_LIB "${deps_dir}/apriltag/lib/libapriltag.a")
-foreach(module IN ITEMS calib3d features2d flann)
-    list(APPEND ADD_DYNAMIC_LIB "${deps_dir}/opencv/lib/libopencv_${module}.so.409")
-endforeach()
 list(APPEND ADD_REQUIREMENTS vision opencv FFmpeg sophgo-middleware pthread m)
 
 register_component()
