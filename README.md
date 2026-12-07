@@ -3,15 +3,15 @@
 PNX 校内赛 MaixCAM 板端 App 工程。
 
 - 源码来自 pnx-intramural-robot（`$PNX_VISION_DIR`），本仓负责 MaixCAM App 的依赖和打包。
-- 首次把配置从主仓库放进 `config/`，日常打包沿用已调好的配置。
-- OpenCV 4.10.0 RVV 跟随部署仓，打包时自动解包并随 App 安装。`deps/` 按 [首装指南](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/fix/vision-performance/vision/docs/maixcam-app-first-build.md) 准备 AprilTag。
+- 首次把配置从主仓库放进 `config/`，日常打包沿用已调好的配置。检测开关版本还需要应用检测配置，安装后同步到板上的 `/root/config`。`mark_enabled` 和 `tag_enabled` 各用 `1` 开启、`0` 关闭。 [应用配置](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#板端部署配置)
+- OpenCV 4.10.0 RVV 跟随部署仓，打包时自动解包并随 App 安装。`deps/` 按 [首装指南](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-first-build.md) 准备 AprilTag。
 - 更新后依然使用 `maixcdk release -p maixcam --toolchain-id default`。应用继续读取板上的 `/root/config`，已有标定和阈值可直接沿用。
 
 ## 依赖与回退
 
 `cmake/opencv/` 中的 OpenCV 归档和许可证随 Git 保存。生成的头文件和库放在被忽略的 `build/`，本机 `deps/`、板端 `config/` 和安装包 `dist/` 也沿用现有忽略规则。保留打包目录里上一版的 ZIP 以便直接回退。
 
-从 v0.1.6 退回 OpenCV 4.9 时，重新安装 `dist/app_test_v0.1.5.zip`，继续使用板上的 `/root/config`。需要重新打包时，在独立工作树使用旧部署提交 `206f1b2` 和原来的 4.9 依赖。 [安装及重建回退步骤](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/fix/vision-performance/vision/docs/maixcam-app-update.md#4-回退)
+从 v0.1.6 退回 OpenCV 4.9 时，重新安装 `dist/<App ID>_v0.1.5.zip`（App ID 以 `app.yaml` 为准），继续使用板上的 `/root/config`。需要重新打包时，在独立工作树使用旧部署提交 `206f1b2` 和原来的 4.9 依赖。 [安装及重建回退步骤](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/fix/vision-performance/vision/docs/maixcam-app-update.md#4-回退)
 
 ## 仓库结构说明
 

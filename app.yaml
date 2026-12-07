@@ -3,7 +3,7 @@ name: MARK Follow Test
 name[zh]: MARK 跟随测试
 version: '0.1.8'
 author: PNX Intramural Robot
-desc: Test MARK tracking, chassis commands and preview.
+desc: Test MARK and AprilTag following, chassis commands and preview.
 files:
   app.yaml: app.yaml
   config: config

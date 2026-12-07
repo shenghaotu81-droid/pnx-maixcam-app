@@ -1,7 +1,12 @@
 set(vision_dir "$ENV{PNX_VISION_DIR}")
 set(deps_dir "${CMAKE_CURRENT_LIST_DIR}/../deps")
 
-list(APPEND ADD_SRCS "${vision_dir}/app/tools/app-test/main.cpp")
+set(app_test_dir "${vision_dir}/app/tools/app-test")
+list(APPEND ADD_SRCS
+    "${app_test_dir}/src/main.cpp"
+    "${app_test_dir}/src/config_loader.cpp"
+)
+list(APPEND ADD_PRIVATE_INCLUDE "${app_test_dir}/include")
 foreach(module IN ITEMS camera controller adapter serial display)
     file(GLOB sources CONFIGURE_DEPENDS "${vision_dir}/${module}/src/*.cpp")
     list(APPEND ADD_SRCS ${sources})
