@@ -7,7 +7,7 @@ list(APPEND ADD_SRCS
     "${app_test_dir}/src/config_loader.cpp"
 )
 list(APPEND ADD_PRIVATE_INCLUDE "${app_test_dir}/include")
-foreach(module IN ITEMS camera controller adapter serial display)
+foreach(module IN ITEMS camera controller adapter serial display app)
     file(GLOB sources CONFIGURE_DEPENDS "${vision_dir}/${module}/src/*.cpp")
     list(APPEND ADD_SRCS ${sources})
     list(APPEND ADD_INCLUDE "${vision_dir}/${module}/include")
