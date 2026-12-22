@@ -7,6 +7,7 @@ PNX 校内赛 MaixCAM 板端 App 工程。
 - `config/` 已包含配置模板，日常打包沿用已调好的配置。跟随测试从 [app-test.yaml](config/app-test.yaml) 读取检测开关，安装后将该文件同步到板上的 `/root/config`。`mark_enabled` 和 `tag_enabled` 各用 `1` 开启、`0` 关闭。 [应用配置](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#板端部署配置)
 - OpenCV 4.10.0 RVV 跟随部署仓，打包时自动解包并随 App 安装。`deps/` 按 [首装指南](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-first-build.md) 准备 AprilTag。
 - 更新后依然使用 `maixcdk release -p maixcam --toolchain-id default`。应用继续读取板上的 `/root/config`，已有标定和阈值可直接沿用。
+- 升级到 0.1.11 时，按 [controller.yaml](config/controller.yaml) 更新板上的 `/root/config/controller.yaml`。将原 `position.gain` 的值分别填入 `gain_x`（纵向）和 `gain_y`（横向），删掉旧键。`position.feedforward_gain` 取 1.0 保留全量前馈，取 0.0 关闭前馈。保留原航向和滤波参数，修改后重启。
 
 ## 依赖与回退
 
