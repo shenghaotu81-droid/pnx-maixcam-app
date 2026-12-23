@@ -1,9 +1,9 @@
-id: app_test
-name: MARK Follow Test
-name[zh]: MARK 跟随测试
-version: '0.1.14'
+id: pnx_vision
+name: PNX Vision
+name[zh]: PNX 视觉
+version: '0.1.0'
 author: PNX Intramural Robot
-desc: Test MARK and AprilTag following, chassis commands and preview.
+desc: Track MARK, deliver ore and follow the exit AprilTag.
 files:
   app.yaml: app.yaml
   config: config

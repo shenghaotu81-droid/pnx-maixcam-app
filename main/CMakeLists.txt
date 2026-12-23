@@ -1,12 +1,8 @@
 set(vision_dir "$ENV{PNX_VISION_DIR}")
 set(deps_dir "${CMAKE_CURRENT_LIST_DIR}/../deps")
 
-set(app_test_dir "${vision_dir}/app/tools/app-test")
-list(APPEND ADD_SRCS
-    "${app_test_dir}/src/main.cpp"
-    "${app_test_dir}/src/config_loader.cpp"
-)
-list(APPEND ADD_PRIVATE_INCLUDE "${app_test_dir}/include")
+# 正式入口单独加入，app/src 下的动作和主程序组件随各库一起编译。
+list(APPEND ADD_SRCS "${vision_dir}/app/main.cpp")
 foreach(module IN ITEMS camera controller adapter localization serial display app)
     file(GLOB sources CONFIGURE_DEPENDS "${vision_dir}/${module}/src/*.cpp")
     list(APPEND ADD_SRCS ${sources})
