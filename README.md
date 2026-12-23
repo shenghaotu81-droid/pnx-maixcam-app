@@ -14,7 +14,7 @@ maixcdk release -p maixcam --toolchain-id default
 
 首版安装包为 `dist/pnx_vision_v0.1.0.zip`。安装包带 `config/`，程序从 **`/root/config`** 读取。首次使用补齐缺少的文件，保留实车标定、阈值和控制器增益。启动失败时查看 `/root/app.log`。[测试与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/a24b4b1ffeaccd83f9bcf393c96b571de583f2fc/vision/app/docs/main-test-report.md)
 
-**上板前先核对[联调条件](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/a24b4b1ffeaccd83f9bcf393c96b571de583f2fc/vision/docs/maixcam-app-next-steps.md)。** 电控需确认投放防重。按实物核对 [pose.yaml](config/pose.yaml) 中的出口 TAG。当前 [adapter.yaml](config/adapter.yaml) 接近和后退距离均为 0.5 m，正对到位后可能没有退车速度，后退目标需实测设到结束 RFID 后方。
+**上板前先核对[联调条件](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/335c9e7b029c6525840168ce746aaa3d431822af/vision/docs/maixcam-app-next-steps.md)。** 电控需确认投放防重。按实物核对 [pose.yaml](config/pose.yaml) 中的出口 TAG。当前 [adapter.yaml](config/adapter.yaml) 接近和后退距离均为 0.5 m，正对到位后可能没有退车速度，后退目标需实测设到结束 RFID 后方。
 
 ## 跟随工具与旧版配置
 
