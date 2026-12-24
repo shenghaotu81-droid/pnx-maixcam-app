@@ -16,6 +16,10 @@ maixcdk release -p maixcam --toolchain-id default
 
 **上板前先核对[联调条件](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/335c9e7b029c6525840168ce746aaa3d431822af/vision/docs/maixcam-app-next-steps.md)。** 电控需确认投放防重。按实物核对 [pose.yaml](config/pose.yaml) 中的出口 TAG。当前 [adapter.yaml](config/adapter.yaml) 接近和后退距离均为 0.5 m，正对到位后可能没有退车速度，后退目标需实测设到结束 RFID 后方。
 
+### 正式程序跟随与摆扫配置
+
+将 [config/app.yaml](config/app.yaml) 的新增键合入板端 `/root/config/app.yaml`，删掉 `full_circle_scan_angular_velocity_radps` 和 `omega_limit_bearing_rad`。默认第三层摆扫为 ±1.57 rad、1.0 rad/s，Follow 左右方位幅度为 0.42、0.25 rad。板上已调的控制器、标定与目标位置沿用原值。构建时使用含跟随与摆扫修改的比赛仓源码。[实施与验证](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-follow-implementation-report.md)
+
 ## 跟随工具与旧版配置
 
 [跟随工具](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/a24b4b1ffeaccd83f9bcf393c96b571de583f2fc/vision/app/tools/app-test/README.md#构建)在比赛仓独立打包，复用本仓依赖，保留原应用 ID。它从板上读取自己的检测开关，`mark_enabled` 和 `tag_enabled` 各用 1 开启、0 关闭。两应用可共存，共用各库配置，切换前先退出正在运行的应用。以下版本号为跟随工具版本。
