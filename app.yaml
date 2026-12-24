@@ -1,7 +1,7 @@
 id: pnx_vision
 name: PNX Vision
 name[zh]: PNX 视觉
-version: '1.0.2'
+version: '1.0.3'
 author: PNX Intramural Robot
 desc: Track MARK, deliver ore and follow the exit AprilTag.
 files:
