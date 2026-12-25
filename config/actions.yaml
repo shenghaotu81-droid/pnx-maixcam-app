@@ -4,4 +4,4 @@
 search_rotate_min_heading: -1.05
 search_rotate_max_heading: 1.05
 search_lateral_velocity: -0.1
-heading_deadband: 0.05
+heading_deadband: 0.15

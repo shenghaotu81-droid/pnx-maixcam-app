@@ -1,12 +1,12 @@
 %YAML:1.0
 ---
 position:
-  gain_x: 3.0
+  gain_x: 1.5
   gain_y: 3.0
-  feedforward_gain_x: 1.0
-  feedforward_gain_y: 1.0
+  feedforward_gain_x: 0.1
+  feedforward_gain_y: 0.7
 heading:
-  gain: 3.0
+  gain: 1.0
 yaw_filter:
   gate_threshold: 0.17
   alpha: 0.5
