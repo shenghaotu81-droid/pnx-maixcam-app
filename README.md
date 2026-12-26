@@ -1,8 +1,8 @@
 # pnx-maixcam-app
 
-PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.4。
+PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.5。
 
-- [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.4 使用支持 MARK 近距退让的正式入口。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
+- [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.5 使用支持两种目标近距退让和方位前瞻的正式入口。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
 - [app.yaml](app.yaml) 是打包清单，升级时在这里递增版本。[config/app.yaml](config/app.yaml) 是主程序运行参数，[config/actions.yaml](config/actions.yaml) 是动作参数。正式程序按阶段选一路检测。
 - OpenCV 4.10.0 RVV 组件随仓保存，打包时自动解包。按[首装指南](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-first-build.md)准备 SDK 和 `deps/` 下的 AprilTag。后续按[升级步骤](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-update.md)更新。
 
@@ -12,11 +12,13 @@ export PNX_VISION_DIR="$HOME/projects/pnx-intramural-robot/vision"
 maixcdk release -p maixcam --toolchain-id default
 ```
 
-正式安装包为 `dist/pnx_vision_v1.0.4.zip`，1.0.3 及更早的安装包留作回退。板端从 `/root/config` 读取配置。合入 [gyro.yaml](config/gyro.yaml)，按安装方向核对轴和符号。已有配置缺少 `scale` 时按 1.0 读取，标定后修改板上 `/root/config/gyro.yaml` 并重启。启动时保持静止直至校准结束，再进入 Auto。初始化失败会在 `/root/app.log` 记录原因，自动流程使用电控角速度和命令回退。 [角速度比例修正与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/gyro/docs/gyro-scale-report.md)
+正式安装包为 `dist/pnx_vision_v1.0.5.zip`，1.0.4 及更早的安装包留作回退。板端从 `/root/config` 读取配置。合入 [gyro.yaml](config/gyro.yaml)，按安装方向核对轴和符号。已有配置缺少 `scale` 时按 1.0 读取，标定后修改板上 `/root/config/gyro.yaml` 并重启。启动时保持静止直至校准结束，再进入 Auto。初始化失败会在 `/root/app.log` 记录原因，自动流程使用电控角速度和命令回退。 [角速度比例修正与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/gyro/docs/gyro-scale-report.md)
 
 **上板前先核对[联调条件](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-next-steps.md)。** 电控需确认投放防重。按实物核对 [pose.yaml](config/pose.yaml) 中的出口 TAG。板端 [adapter.yaml](config/adapter.yaml) 接近和后退目标分别为 0.30 m 和 0.65 m，实测确认后退目标在结束 RFID 后方。
 
 ### 正式程序跟随与摆扫配置
+
+1.0.5 保留实车配置，将 [config/app.yaml](config/app.yaml) 中的 `bearing_lookahead_s: 0.2` 补入板上 `/root/config/app.yaml` 后重启。缺项取 0.2 s，设为 0 按一帧预测，任一方位界设为 0 才关闭方位限制。MARK 和 TAG 在跟随、旋转重找时共用 0.22 m 近距线。预留退速受两轴上限约束，方位缩放到零时仍可退让。[方位前瞻与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-bearing-lookahead-report.md)
 
 1.0.4 在板端基线 `d6da9c6` 上只为 [config/app.yaml](config/app.yaml) 新增 `approach_recovery_gain: 1.5`。合入板上 `/root/config/app.yaml` 后重启，缺项同样取 1.5。跟随和重找 MARK 时，定位距离小于 0.22 m 就沿法向退让。增益设为 0 时只禁止继续靠近。其余阶段及投放条件不变。[退让与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-approach-recovery-report.md)
 
