@@ -3,7 +3,7 @@
 preprocess:
   threshold: 175
 geometry:
-  white_threshold: 232
+  white_threshold: 210
   approximation_epsilon: 4.5
 corner:
   roi_margin_px: 48
