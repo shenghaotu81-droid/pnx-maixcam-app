@@ -1,8 +1,8 @@
 # pnx-maixcam-app
 
-PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.9。
+PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.10。
 
-- [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.9 含保角进场、丢 MARK 有界重找和 RFID 对位重试。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
+- [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.10 的开局锚定后摆扫和 TAG 旋转搜索共用 ±0.50 rad 角度界。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
 - [app.yaml](app.yaml) 是打包清单，升级时在这里递增版本。[config/app.yaml](config/app.yaml) 是主程序运行参数，[config/actions.yaml](config/actions.yaml) 是动作参数。正式程序按阶段选一路检测。
 - OpenCV 4.10.0 RVV 组件随仓保存，打包时自动解包。按[首装指南](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-first-build.md)准备 SDK 和 `deps/` 下的 AprilTag。后续按[升级步骤](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-update.md)更新。
 
@@ -12,9 +12,13 @@ export PNX_VISION_DIR="$HOME/projects/pnx-intramural-robot/vision"
 maixcdk release -p maixcam --toolchain-id default
 ```
 
-正式安装包为 `dist/pnx_vision_v1.0.9.zip`，1.0.8 及更早的安装包留作回退。板端从 `/root/config` 读取配置。合入 [gyro.yaml](config/gyro.yaml)，按安装方向核对轴和符号。已有配置缺少 `scale` 时按 1.0 读取，标定后修改板上 `/root/config/gyro.yaml` 并重启。启动时保持静止直至校准结束，再进入 Auto。初始化失败会在 `/root/app.log` 记录原因，自动流程使用电控角速度和命令回退。 [角速度比例修正与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/gyro/docs/gyro-scale-report.md)
+正式安装包为 `dist/pnx_vision_v1.0.10.zip`，1.0.9 及更早的安装包留作回退。板端从 `/root/config` 读取配置。合入 [gyro.yaml](config/gyro.yaml)，按安装方向核对轴和符号。已有配置缺少 `scale` 时按 1.0 读取，标定后修改板上 `/root/config/gyro.yaml` 并重启。启动时保持静止直至校准结束，再进入 Auto。初始化失败会在 `/root/app.log` 记录原因，自动流程使用电控角速度和命令回退。 [角速度比例修正与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/gyro/docs/gyro-scale-report.md)
 
 **上板前先核对[联调条件](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-next-steps.md)。** 电控需确认投放防重。按实物核对 [pose.yaml](config/pose.yaml) 中的出口 TAG。按实车核对 [adapter.yaml](config/adapter.yaml) 的 TAG 接近点和 RFID 停车中心。
+
+### 1.0.10 摆扫配置
+
+从 1.0.9 升级时，将 [config/app.yaml](config/app.yaml) 的 `search_left_heading_rad: -0.5` 合入板上 `/root/config/app.yaml` 后重启。右界为 `0.5`。TAG 右移超时进入全区仍先左转。 [实施报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-scan-bounds-report.md)
 
 ### 进场、MARK 重找和 RFID
 
