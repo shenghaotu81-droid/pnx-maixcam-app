@@ -1,6 +1,6 @@
 %YAML:1.0
 ---
 # 平移搜索速度，m/s。向右为负，绝对值越大移得越快，0 不平移。
-search_lateral_velocity: -0.3
+search_lateral_velocity: -0.4
 # 静态动作航向死区，rad。越大越早停止纠偏，0 不设死区。
 heading_deadband: 0.15
