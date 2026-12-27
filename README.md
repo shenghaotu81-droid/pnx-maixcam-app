@@ -1,8 +1,8 @@
 # pnx-maixcam-app
 
-PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.5。
+PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.6。
 
-- [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.5 使用支持两种目标近距退让和方位前瞻的正式入口。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
+- [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.6 使用按丢失侧摆扫和近距退让预测的正式入口。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
 - [app.yaml](app.yaml) 是打包清单，升级时在这里递增版本。[config/app.yaml](config/app.yaml) 是主程序运行参数，[config/actions.yaml](config/actions.yaml) 是动作参数。正式程序按阶段选一路检测。
 - OpenCV 4.10.0 RVV 组件随仓保存，打包时自动解包。按[首装指南](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-first-build.md)准备 SDK 和 `deps/` 下的 AprilTag。后续按[升级步骤](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-update.md)更新。
 
@@ -12,17 +12,25 @@ export PNX_VISION_DIR="$HOME/projects/pnx-intramural-robot/vision"
 maixcdk release -p maixcam --toolchain-id default
 ```
 
-正式安装包为 `dist/pnx_vision_v1.0.5.zip`，1.0.4 及更早的安装包留作回退。板端从 `/root/config` 读取配置。合入 [gyro.yaml](config/gyro.yaml)，按安装方向核对轴和符号。已有配置缺少 `scale` 时按 1.0 读取，标定后修改板上 `/root/config/gyro.yaml` 并重启。启动时保持静止直至校准结束，再进入 Auto。初始化失败会在 `/root/app.log` 记录原因，自动流程使用电控角速度和命令回退。 [角速度比例修正与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/gyro/docs/gyro-scale-report.md)
+正式安装包为 `dist/pnx_vision_v1.0.6.zip`，1.0.5 及更早的安装包留作回退。板端从 `/root/config` 读取配置。合入 [gyro.yaml](config/gyro.yaml)，按安装方向核对轴和符号。已有配置缺少 `scale` 时按 1.0 读取，标定后修改板上 `/root/config/gyro.yaml` 并重启。启动时保持静止直至校准结束，再进入 Auto。初始化失败会在 `/root/app.log` 记录原因，自动流程使用电控角速度和命令回退。 [角速度比例修正与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/gyro/docs/gyro-scale-report.md)
 
-**上板前先核对[联调条件](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-next-steps.md)。** 电控需确认投放防重。按实物核对 [pose.yaml](config/pose.yaml) 中的出口 TAG。板端 [adapter.yaml](config/adapter.yaml) 接近和后退目标分别为 0.30 m 和 0.65 m，实测确认后退目标在结束 RFID 后方。
+**上板前先核对[联调条件](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-next-steps.md)。** 电控需确认投放防重。按实物核对 [pose.yaml](config/pose.yaml) 中的出口 TAG。板端 [adapter.yaml](config/adapter.yaml) 接近和后退目标分别为 0.70 m 和 1.40 m，实测确认后退目标在结束 RFID 后方。
 
 ### 正式程序跟随与摆扫配置
+
+**1.0.6 以 `43c962e` 为实车基线。** 升级前备份板上的 `/root/config`，按[配置迁移清单](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-search-recovery-report.md#板端配置迁移)合并以下三份配置后重启。回退到 1.0.5 时同时还原备份。
+
+- [adapter.yaml](config/adapter.yaml) 的 `scan_angular_velocity` 从 0 恢复为 0.2 rad/s，只用于未锚定开局。首段 2.5 s，之后每 5 s 换向。
+- [actions.yaml](config/actions.yaml) 删除两项旋转界，保留横移速度 −0.3 m/s 和航向死区 0.15 rad。
+- [app.yaml](config/app.yaml) 删除旧的旋转超时和第三层配置。重找以 0.2 rad/s 先扫丢失侧，8 s 后扩到 [−0.3, 0.5] rad。无侧别或横移超时直接扫全区，默认先右转。新增 `approach_lookahead_s: 0.2`，设为 0 只看当前距离。方位前瞻仍由 `bearing_lookahead_s` 控制。
+
+以下记录旧版本的配置变化。
 
 1.0.5 保留实车配置，将 [config/app.yaml](config/app.yaml) 中的 `bearing_lookahead_s: 0.2` 补入板上 `/root/config/app.yaml` 后重启。缺项取 0.2 s，设为 0 按一帧预测，任一方位界设为 0 才关闭方位限制。MARK 和 TAG 在跟随、旋转重找时共用 0.22 m 近距线。预留退速受两轴上限约束，方位缩放到零时仍可退让。[方位前瞻与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-bearing-lookahead-report.md)
 
 1.0.4 在板端基线 `d6da9c6` 上只为 [config/app.yaml](config/app.yaml) 新增 `approach_recovery_gain: 1.5`。合入板上 `/root/config/app.yaml` 后重启，缺项同样取 1.5。跟随和重找 MARK 时，定位距离小于 0.22 m 就沿法向退让。增益设为 0 时只禁止继续靠近。其余阶段及投放条件不变。[退让与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-approach-recovery-report.md)
 
-从早期版本升级时，将 [config/app.yaml](config/app.yaml) 的新增键合入板端 `/root/config/app.yaml`，删掉 `full_circle_scan_angular_velocity_radps` 和 `omega_limit_bearing_rad`。板端第三层摆扫为 ±1.5 rad、1.0 rad/s，Follow 左右方位幅度为 0.25、0.42 rad。板上已调的控制器、标定与目标位置沿用原值。构建时使用含跟随与摆扫修改的比赛仓源码。[实施与验证](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-follow-implementation-report.md)
+从早期版本升级时，将 [config/app.yaml](config/app.yaml) 的新增键合入板端 `/root/config/app.yaml`，删掉 `full_circle_scan_angular_velocity_radps` 和 `omega_limit_bearing_rad`。旧版板端第三层摆扫为 ±1.5 rad、1.0 rad/s，Follow 左右方位幅度为 0.25、0.42 rad。板上已调的控制器、标定与目标位置沿用原值。构建时使用含跟随与摆扫修改的比赛仓源码。[实施与验证](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-follow-implementation-report.md)
 
 ## 跟随工具与旧版配置
 
