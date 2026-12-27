@@ -2,6 +2,8 @@
 ---
 # 显示。1 调试时推屏，0 比赛时关闭以减少开销。
 display_enabled: 1
+# 每轮 Auto 记录一份 CSV 到 /root/logs。0 关闭，非零开启，比赛时关闭。
+log_enabled: 1
 
 # 连续确认。帧数越大越稳，切换越慢，短暂投放机会也越容易错过。
 # 找到目标、卡边、TAG 位置到位、对正
@@ -36,7 +38,7 @@ deliver_tolerance_y_m: 0.06
 # 航向误差，rad
 deliver_heading_tolerance_rad: 0.2
 # 表观速度模长上限，m/s，调大易在换向时误投
-deliver_relative_speed_max_mps: 0.15
+deliver_relative_speed_max_mps: 0.2
 # ACK 后等完成事件的秒数，过短易提前重试
 delivered_timeout_s: 3.0
 
