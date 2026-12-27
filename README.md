@@ -1,8 +1,8 @@
 # pnx-maixcam-app
 
-PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.7。
+PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.8。
 
-- [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.7 在原有摆扫和近距退让预测基础上增加 Auto 逐轮日志。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
+- [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.8 进场先定时直行，再扫描 MARK。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
 - [app.yaml](app.yaml) 是打包清单，升级时在这里递增版本。[config/app.yaml](config/app.yaml) 是主程序运行参数，[config/actions.yaml](config/actions.yaml) 是动作参数。正式程序按阶段选一路检测。
 - OpenCV 4.10.0 RVV 组件随仓保存，打包时自动解包。按[首装指南](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-first-build.md)准备 SDK 和 `deps/` 下的 AprilTag。后续按[升级步骤](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-update.md)更新。
 
@@ -12,13 +12,17 @@ export PNX_VISION_DIR="$HOME/projects/pnx-intramural-robot/vision"
 maixcdk release -p maixcam --toolchain-id default
 ```
 
-正式安装包为 `dist/pnx_vision_v1.0.7.zip`，1.0.6 及更早的安装包留作回退。板端从 `/root/config` 读取配置。合入 [gyro.yaml](config/gyro.yaml)，按安装方向核对轴和符号。已有配置缺少 `scale` 时按 1.0 读取，标定后修改板上 `/root/config/gyro.yaml` 并重启。启动时保持静止直至校准结束，再进入 Auto。初始化失败会在 `/root/app.log` 记录原因，自动流程使用电控角速度和命令回退。 [角速度比例修正与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/gyro/docs/gyro-scale-report.md)
+正式安装包为 `dist/pnx_vision_v1.0.8.zip`，1.0.7 及更早的安装包留作回退。板端从 `/root/config` 读取配置。合入 [gyro.yaml](config/gyro.yaml)，按安装方向核对轴和符号。已有配置缺少 `scale` 时按 1.0 读取，标定后修改板上 `/root/config/gyro.yaml` 并重启。启动时保持静止直至校准结束，再进入 Auto。初始化失败会在 `/root/app.log` 记录原因，自动流程使用电控角速度和命令回退。 [角速度比例修正与打包报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/gyro/docs/gyro-scale-report.md)
 
 **上板前先核对[联调条件](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-next-steps.md)。** 电控需确认投放防重。按实物核对 [pose.yaml](config/pose.yaml) 中的出口 TAG。板端 [adapter.yaml](config/adapter.yaml) 接近和后退目标分别为 0.70 m 和 1.40 m，实测确认后退目标在结束 RFID 后方。
 
+### 进场直行与投放位置
+
+将 `enter_drive_speed_mps: 0.3` 和 `enter_drive_time_s: 0.7` 合入板上的 `/root/config/app.yaml`，将 `follow_target_position: [0.27, 0.05]` 和 `approach_target_position: [0.70, 0.09]` 合入 `/root/config/adapter.yaml`，重启生效。近距预测 `approach_lookahead_s` 用 0.3 s 起测。投放纵向容差 `deliver_tolerance_x_m` 取 0.05 m。车头由现场摆正。直行期间跳过视觉检测，名义前移约 0.21 m。任一项设为 0 就直接扫描，近距起步的投放测试可这样做。 [实施报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-enter-drive-report.md) · [日志与调参](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/auto-log-tuning-2026-12-27.md)
+
 ### Auto 逐轮日志
 
-**1.0.7 调试基线。** 将 [config/app.yaml](config/app.yaml) 的 `log_enabled: 1` 和 `deliver_relative_speed_max_mps: 0.2` 同步到板上 `/root/config/app.yaml` 后重启。安装 ZIP 后仍须核对板上配置。投放要求表观速度模长严格小于 0.2 m/s，连续确认仍为 3 帧。
+**调试基线。** 将 [config/app.yaml](config/app.yaml) 的 `log_enabled: 1` 和 `deliver_relative_speed_max_mps: 0.2` 同步到板上 `/root/config/app.yaml` 后重启。安装 ZIP 后仍须核对板上配置。投放要求表观速度模长严格小于 0.2 m/s，连续确认仍为 3 帧。
 
 每轮 Auto 在 `/root/logs/` 新建一份 CSV，文件头记录启动配置。写入失败查看 `/root/app.log`。缺少开关或设为 0 时关闭，比赛前将日志和显示都设为 0 并重启。 [日志导出](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#auto-逐轮日志) · [实施报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-auto-log-report.md)
 

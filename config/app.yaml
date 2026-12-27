@@ -11,6 +11,11 @@ settle_frames: 3
 # 投放窗口，独立计数
 deliver_settle_frames: 3
 
+# 进场直行速度，m/s。0 跳过直行，直接扫描。
+enter_drive_speed_mps: 0.3
+# 进场直行时长，s。0 跳过直行，直接扫描。
+enter_drive_time_s: 0.7
+
 # 开局未锚定时先转 T 秒，之后每 2T 秒换向。越大扫得越宽，0 不换向。
 scan_flip_interval_s: 2.5
 # 锚定后及丢检重找的转速，rad/s。取绝对值，越大扫得越快，0 停转。
@@ -32,7 +37,7 @@ tag_freshness_timeout_s: 0.5
 
 # 投放窗口。位置和航向容差越大越容易投，也允许更大的落点偏差。
 # 纵向位置误差，m
-deliver_tolerance_x_m: 0.06
+deliver_tolerance_x_m: 0.05
 # 横向位置误差，m
 deliver_tolerance_y_m: 0.06
 # 航向误差，rad
@@ -57,7 +62,7 @@ min_distance_m: 0.22
 # MARK、TAG 跟随和旋转重找时的法向退让增益，1/s。越大退得越快，0 只禁止靠近。
 approach_recovery_gain: 1.5
 # 近距退让预测时长，初值 0.2 s。调大更早刹车，调小更晚介入，0 只看当前距离。
-approach_lookahead_s: 0.2
+approach_lookahead_s: 0.3
 # 实测 Follow 的方位预测时长，初值 0.2 s。调大更早减速，可能拖慢回追，调小更晚介入。
 # 0 沿用一帧的实际周期。关闭方位限制请将下方任一方位界设为 0。
 bearing_lookahead_s: 0.2
