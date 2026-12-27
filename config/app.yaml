@@ -1,7 +1,7 @@
 %YAML:1.0
 ---
 # 显示。1 调试时推屏，0 比赛时关闭以减少开销。
-display_enabled: 1
+display_enabled: 0
 # 每轮 Auto 记录一份 CSV 到 /root/logs。0 关闭，非零开启，比赛时关闭。
 log_enabled: 1
 
@@ -14,14 +14,14 @@ deliver_settle_frames: 3
 # 进场直行速度，m/s。0 跳过直行，直接扫描。
 enter_drive_speed_mps: 0.3
 # 进场直行时长，s。0 跳过直行，直接扫描。
-enter_drive_time_s: 0.7
+enter_drive_time_s: 1.2
 
 # 开局未锚定时先转 T 秒，之后每 2T 秒换向。越大扫得越宽，0 不换向。
 scan_flip_interval_s: 2.5
 # 锚定后及丢检重找的转速，rad/s。取绝对值，越大扫得越快，0 停转。
 search_angular_velocity_radps: 0.2
 # 摆扫左界，rad。越小越靠左，0 到中心为止。
-search_left_heading_rad: -0.3
+search_left_heading_rad: -0.5
 # 摆扫右界，rad。越大越靠右，0 到中心为止。
 search_right_heading_rad: 0.5
 # 半区摆扫时限，s。越大在丢失侧停留越久，0 直接扫全区。
@@ -39,11 +39,11 @@ tag_freshness_timeout_s: 0.5
 # 纵向位置误差，m
 deliver_tolerance_x_m: 0.05
 # 横向位置误差，m
-deliver_tolerance_y_m: 0.06
+deliver_tolerance_y_m: 0.05
 # 航向误差，rad
 deliver_heading_tolerance_rad: 0.2
 # 表观速度模长上限，m/s，调大易在换向时误投
-deliver_relative_speed_max_mps: 0.2
+deliver_relative_speed_max_mps: 0.25
 # ACK 后等完成事件的秒数，过短易提前重试
 delivered_timeout_s: 3.0
 
