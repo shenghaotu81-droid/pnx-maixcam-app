@@ -2,7 +2,7 @@
 
 PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.11。
 
-**比赛已结束（2026-12-29 八强）。** 本仓为最终状态归档，板端最终配置已同步。
+**比赛已结束（2026-12-29）。** 本仓为最终状态归档，板端最终配置已同步。
 
 - [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.11 基于回退后的 1.0.8，增加 MARK 搜索到期退出和 TAG 闭环刷卡。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
 - [app.yaml](app.yaml) 是打包清单，升级时在这里递增版本。[config/app.yaml](config/app.yaml) 是主程序运行参数，[config/actions.yaml](config/actions.yaml) 是动作参数。正式程序按阶段选一路检测。
