@@ -2,6 +2,8 @@
 
 PNX 校内赛 MaixCAM 板端 App 工程。正式应用 **PNX 视觉**（`pnx_vision`）当前版本为 1.0.11。
 
+**比赛已结束（2026-12-29 八强）。** 本仓为最终状态归档，板端最终配置已同步。
+
 - [主组件](main/CMakeLists.txt)通过 `PNX_VISION_DIR` 编译比赛仓的 `vision/app/main.cpp` 和各库。1.0.11 基于回退后的 1.0.8，增加 MARK 搜索到期退出和 TAG 闭环刷卡。 [正式入口](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#正式主程序)
 - [app.yaml](app.yaml) 是打包清单，升级时在这里递增版本。[config/app.yaml](config/app.yaml) 是主程序运行参数，[config/actions.yaml](config/actions.yaml) 是动作参数。正式程序按阶段选一路检测。
 - OpenCV 4.10.0 RVV 组件随仓保存，打包时自动解包。按[首装指南](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-first-build.md)准备 SDK 和 `deps/` 下的 AprilTag。后续按[升级步骤](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/docs/maixcam-app-update.md)更新。
@@ -22,9 +24,9 @@ maixcdk release -p maixcam --toolchain-id default
 
 ### Auto 逐轮日志
 
-**调试基线。** 将 [config/app.yaml](config/app.yaml) 的 `log_enabled: 1` 和 `deliver_relative_speed_max_mps: 0.25` 同步到板上 `/root/config/app.yaml` 后重启。安装 ZIP 后仍须核对板上配置。投放要求表观速度模长严格小于 0.25 m/s，连续确认仍为 3 帧。
+**比赛最终配置。** `log_enabled: 1`、`display_enabled: 1`、`deliver_relative_speed_max_mps: 0.3`，投放容差 x/y 各 0.10 m、航向 0.2 rad、连续确认 3 帧。
 
-每轮 Auto 在 `/root/logs/` 新建一份 CSV，文件头记录启动配置。写入失败查看 `/root/app.log`。缺少开关或设为 0 时关闭，比赛前将日志和显示都设为 0 并重启。 [日志导出](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#auto-逐轮日志) · [实施报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-auto-log-report.md)
+每轮 Auto 在 `/root/logs/` 新建一份 CSV，文件头记录启动配置。写入失败查看 `/root/app.log`。缺少开关或设为 0 时关闭；比赛时日志和显示均开启。 [日志导出](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/README.md#auto-逐轮日志) · [实施报告](https://github.com/shenghaotu81-droid/pnx-intramural-robot/blob/main/vision/app/docs/main-auto-log-report.md)
 
 ### 正式程序跟随与摆扫配置
 
